@@ -1,6 +1,6 @@
 # =====================================================
 # SISTEMA DE CORTES Y ANCHO DE BANDA - CENTRO
-# RouterOS 7 | Actualizado: 28/11/2026 12:01:35
+# RouterOS 7 | Actualizado: 28/11/2026 16:01:35
 # H=DOWNLOAD, I=UPLOAD | max-limit=UPLOAD/DOWNLOAD
 # Clientes por MAC se resuelven mediante DHCP del propio router.
 # =====================================================
@@ -38,11 +38,14 @@
 :do { /ip firewall address-list add address=192.168.1.72 list="CLIENTES_CORTADOS" comment="CORTE_IP_6 Fila10 | corte 28/11/2026 12:00" } on-error={};
 :do { /ip proxy access add src-address=192.168.1.72 action=redirect action-data="https://www.sistemhouse.com/p/cortes.html" comment="CORTE_AVISO_IP_6" } on-error={};
 :do { /ip firewall connection remove [find where src-address~"192.168.1.72"] } on-error={};
-:do { /ip firewall address-list add address=192.168.1.71 list="CLIENTES_CORTADOS" comment="CORTE_IP_7 Fila12 | corte 28/11/2026 12:00" } on-error={};
-:do { /ip proxy access add src-address=192.168.1.71 action=redirect action-data="https://www.sistemhouse.com/p/cortes.html" comment="CORTE_AVISO_IP_7" } on-error={};
+:do { /ip firewall address-list add address=192.168.1.41 list="CLIENTES_CORTADOS" comment="CORTE_IP_7 Fila11 | corte 28/11/2026 16:00" } on-error={};
+:do { /ip proxy access add src-address=192.168.1.41 action=redirect action-data="https://www.sistemhouse.com/p/cortes.html" comment="CORTE_AVISO_IP_7" } on-error={};
+:do { /ip firewall connection remove [find where src-address~"192.168.1.41"] } on-error={};
+:do { /ip firewall address-list add address=192.168.1.71 list="CLIENTES_CORTADOS" comment="CORTE_IP_8 Fila12 | corte 28/11/2026 12:00" } on-error={};
+:do { /ip proxy access add src-address=192.168.1.71 action=redirect action-data="https://www.sistemhouse.com/p/cortes.html" comment="CORTE_AVISO_IP_8" } on-error={};
 :do { /ip firewall connection remove [find where src-address~"192.168.1.71"] } on-error={};
-:do { /ip firewall address-list add address=192.168.1.44 list="CLIENTES_CORTADOS" comment="CORTE_IP_8 Fila13 | corte 28/11/2026 12:00" } on-error={};
-:do { /ip proxy access add src-address=192.168.1.44 action=redirect action-data="https://www.sistemhouse.com/p/cortes.html" comment="CORTE_AVISO_IP_8" } on-error={};
+:do { /ip firewall address-list add address=192.168.1.44 list="CLIENTES_CORTADOS" comment="CORTE_IP_9 Fila13 | corte 28/11/2026 12:00" } on-error={};
+:do { /ip proxy access add src-address=192.168.1.44 action=redirect action-data="https://www.sistemhouse.com/p/cortes.html" comment="CORTE_AVISO_IP_9" } on-error={};
 :do { /ip firewall connection remove [find where src-address~"192.168.1.44"] } on-error={};
 
 # --- REGLAS DE FIREWALL PARA CLIENTES CORTADOS ---
