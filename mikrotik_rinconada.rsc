@@ -1,6 +1,6 @@
 # =====================================================
 # SISTEMA DE CORTES Y ANCHO DE BANDA - RINCONADA
-# RouterOS 7 | Actualizado: 28/11/2026 12:01:35
+# RouterOS 7 | Actualizado: 30/11/2026 12:01:36
 # H=DOWNLOAD, I=UPLOAD | max-limit=UPLOAD/DOWNLOAD
 # Clientes por MAC se resuelven mediante DHCP del propio router.
 # =====================================================
@@ -56,6 +56,9 @@
 :do { /ip firewall address-list add address=192.168.100.64 list="CLIENTES_CORTADOS" comment="CORTE_IP_12 Fila27 | corte 28/10/2026 12:00" } on-error={};
 :do { /ip proxy access add src-address=192.168.100.64 action=redirect action-data="https://www.sistemhouse.com/p/cortes.html" comment="CORTE_AVISO_IP_12" } on-error={};
 :do { /ip firewall connection remove [find where src-address~"192.168.100.64"] } on-error={};
+:do { /ip firewall address-list add address=192.168.100.98 list="CLIENTES_CORTADOS" comment="CORTE_IP_13 Fila28 | corte 30/11/2026 12:00" } on-error={};
+:do { /ip proxy access add src-address=192.168.100.98 action=redirect action-data="https://www.sistemhouse.com/p/cortes.html" comment="CORTE_AVISO_IP_13" } on-error={};
+:do { /ip firewall connection remove [find where src-address~"192.168.100.98"] } on-error={};
 :local corteLease1 [/ip dhcp-server lease find where mac-address="B0:7B:25:4E:43:45" and status=bound];
 :if ([:len $corteLease1] > 0) do={
   :local corteIp1 [/ip dhcp-server lease get ($corteLease1->0) address];
@@ -84,23 +87,7 @@
 # --- ANCHO DE BANDA: LISTA AUXILIAR PARA EXCLUIR DE FASTTRACK ---
 /ip firewall address-list remove [find list="BW_CLIENTES" comment="BW_AUTO_rinconada"];
 
-# Cliente: Fila28
-:local bwQueue1 [/queue simple find where name="BW_rinconada_19216810098"];
-:local bwTarget1 "192.168.100.98/32";
-:if ([:len $bwQueue1] = 0) do={
-  /queue simple add name="BW_rinconada_19216810098" target=$bwTarget1 max-limit=10M/10M comment="BW_AUTO_rinconada";
-} else={
-  /queue simple set $bwQueue1 target=$bwTarget1 max-limit=10M/10M comment="BW_AUTO_rinconada";
-}
-:do { /ip firewall address-list add list="BW_CLIENTES" address=$bwTarget1 comment="BW_AUTO_rinconada" } on-error={};
-
 # --- LIMPIEZA DE COLAS OBSOLETAS DE ESTE ROUTER ---
-:local bwKeepNames {"BW_rinconada_19216810098"};
-:foreach bwQ in=[/queue simple find where comment="BW_AUTO_rinconada"] do={
-  :local bwName [/queue simple get $bwQ name];
-  :local bwKeep false;
-  :foreach bwWanted in=$bwKeepNames do={ :if ($bwName = $bwWanted) do={ :set bwKeep true; } }
-  :if (!$bwKeep) do={ /queue simple remove $bwQ; }
-}
+/queue simple remove [find where comment="BW_AUTO_rinconada"];
 
 # --- FIN DE CONFIGURACION ---
